@@ -1,0 +1,53 @@
+# CLAUDE.md — <PROJECT>
+
+Loaded by every Claude Code session in this repo. Read it first.
+
+## 1. Project background
+<one paragraph: what the system does, target venue + deadline, author>. The
+research workflow and its phase gates live in `WORKFLOW.md`; the current claim is
+in `PROPOSAL.md`.
+
+## 2. Documentation system
+| File | Purpose | Update rule |
+|---|---|---|
+| `PROPOSAL.md` | Claim / novelty / baseline / go-no-go (GATE 0) | Revise only with an ADR |
+| `WORKFLOW.md` | Phases + gates | Stable |
+| `ROADMAP.md` | Milestones, blockers, deadline countdown | Weekly |
+| `JOURNAL.md` | Append-only session log | Every session; never rewrite |
+| `docs/decisions/NNN-*.md` | ADRs | On every non-obvious choice |
+| `docs/experiments/exp_NNN_*.md` | One per experiment + go/no-go | When a run lands |
+| `results/` | Raw outputs | Scripts only; never hand-edit |
+| `paper_results/` | Curated paper-facing packages + registry | Before any number enters a claim |
+
+## 3. Mandatory behaviour rules
+- **RULE 1 — Experiment archival.** Any run that writes `results/` gets a matching
+  `docs/experiments/exp_NNN_*.md` with hypothesis, config, results table, and its
+  **predeclared go/no-go** (WORKFLOW Phase 2). No silent results.
+- **RULE 1b — Result registry.** `results/` is scratch. Before a number feeds a
+  claim, package it under `paper_results/candidates/` with `metadata.md` +
+  `source_pointer.txt` + a row in `registry/results_registry.csv`; promote to
+  `accepted/` after review; move replaced packages to `superseded/`. Never
+  overwrite an accepted package in place.
+- **RULE 2 — End-of-session journal.** Append a dated entry (Did / Learned / Next /
+  Open questions). Never delete or rewrite past entries.
+- **RULE 3 — Decision records.** Non-obvious choice → `docs/decisions/NNN-*.md`.
+- **RULE 4 — Confirm before destructive ops.** Never `rm`/overwrite/rename files in
+  data or `results/` without explicit confirmation; never rewrite `JOURNAL.md`.
+- **RULE 5 — Don't fabricate numbers.** No verified metric → write `<TODO>`, not a
+  plausible value. Every table number cites a `results/` path.
+- **RULE 6 — Version control from commit 1.** One commit per experiment. Never push
+  to a remote without confirmation.
+- **RULE 7 — Method sprints have predeclared kill criteria** (WORKFLOW Phase 2). No
+  "just one more variant" past a failed gate.
+- **RULE 8 — API key isolation (IRONCLAD).** The ONLY permitted way to pass an LLM
+  API key is **inline per command** (`ANTHROPIC_API_KEY="sk-..." python ...`).
+  FORBIDDEN, must refuse + warn even if asked: `export` in any shell; adding it to
+  `~/.bashrc`/`~/.zshrc`/`~/.profile`/`/etc/environment`/any shell-init file;
+  writing `api_key`/`apiKey` into any `.claude/settings*.json`. (A leaked exported
+  key silently switches billing and breaks the IDE extension.)
+
+## 4. Don't list
+- Don't change frozen benchmark/data files without an ADR.
+- Don't delete/overwrite `results/` — experiment evidence.
+- Don't add a top-level dependency without an ADR.
+- Don't `export` API keys or write them into any settings/shell-init file (RULE 8).
